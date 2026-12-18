@@ -8,7 +8,7 @@
 <meta name="description" content="Корабль, команда, календарь и бизнес. Играй без регистрации. Собери команду по ссылке или играй на этом устройстве.">
 <style>
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#f6f2e8;color:#18353a;font:15px/1.5 system-ui,sans-serif}iframe{display:block;width:100%;flex:1;min-height:0;border:0}footer{background:#fffcf5;border-top:1px solid #d6cebb;padding:3px 4vw calc(3px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}button,a{color:#116055;font:inherit;font-weight:600;cursor:pointer}button{background:none;border:0;padding:7px 5px;border-radius:7px;font-size:13px;display:inline-flex;align-items:center;gap:7px}button:hover{background:#e4efe8}button:focus-visible{outline:2px solid #937037}svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}#status::before{content:'';width:8px;height:8px;background:#1a8370;border-radius:50%}#status.warn{color:#923d24}#status.warn::before{background:currentColor}dialog{border:none;border-radius:17px;background:#fffdf6;width:min(92vw,455px);padding:24px;color:inherit}dialog::backdrop{background:#102e35aa}h2{font:700 26px Georgia,serif;margin:0 0 12px}dialog button{background:#116055;color:white;padding:10px 24px}dialog button:hover{background:#124a44}input{width:100%;padding:9px;font:inherit}p{margin:0 0 16px}@media(max-width:550px){footer{padding-inline:8px}button{font-size:12px}}
-[hidden]{display:none!important}#waiting{position:fixed;inset:0 0 42px;background:#fff9ed;display:grid;align-content:center;justify-items:center;gap:15px;text-align:center;padding:24px}#conflict{background:#ffefd6;color:#783c1f;padding:12px}#info button{margin:8px 6px 6px 0;padding:10px 14px}#info input{border:1px solid #85a39b;border-radius:8px;color:#175751;margin-top:5px}#info form{text-align:right}#info form button{background:transparent;color:#145850;border:1px solid #85a39b}.infoNote{font-size:.87rem;color:#596764;margin:14px 0}#backCrew{margin-bottom:10px;display:block}#hint{color:#8f4b24;margin:6px 0}#share{color:#fff;background:#115f54;padding:6px 13px}#share:hover{background:#154f47}footer{min-height:44px}@media(max-width:440px){footer{flex-wrap:nowrap}#share{flex:none;padding:6px}#status{text-align:left}} </style>
+[hidden]{display:none!important}#waiting{position:fixed;inset:0 0 42px;background:#fff9ed;display:grid;align-content:center;justify-items:center;gap:15px;text-align:center;padding:24px}#conflict{background:#ffefd6;color:#783c1f;padding:12px}#info button{margin:8px 6px 6px 0;padding:10px 14px}#info input{border:1px solid #85a39b;border-radius:8px;color:#175751;margin-top:5px}#info form{text-align:right}#info form button{background:transparent;color:#145850;border:1px solid #85a39b}.infoNote{font-size:.87rem;color:#596764;margin:14px 0}#backCrew{margin-bottom:3px;display:block}#info #forget{background:none;color:#795337;padding:0 0 7px;display:block;text-align:left}#hint{color:#8f4b24;margin:6px 0}#share{color:#fff;background:#115f54;padding:6px 13px}#share:hover{background:#154f47}footer{min-height:44px}@media(max-width:440px){footer{flex-wrap:nowrap}#share{flex:none;padding:6px}#status{text-align:left}} </style>
 </head>
 <body>
 <iframe id="book" title="Судовой журнал игроков"></iframe>
@@ -20,7 +20,7 @@
 <dialog id="info" aria-labelledby="heading">
 <h2 id="heading">Игра с командой</h2><p id="help"></p>
 <div id="conflict" hidden><b>В журнале есть более новая версия</b><p>Чтобы не затереть изменения другого игрока, загрузка твоих правок остановлена. Сохрани свою копию перед обновлением и при необходимости повтори правку.</p><button id="backup">Скачать свою копию JSON</button><button id="reload">Загрузить версию команды</button></div>
-<a id="backCrew" hidden>Вернуться к последней партии команды</a>
+<a id="backCrew" hidden>Вернуться к последней партии команды</a><button type="button" id="forget" hidden>Забыть ссылку на этом устройстве</button>
 <button id="make">Создать общую партию</button><p id="hint" role="status"></p>
 <div id="invite" hidden><label>Ссылка с правом редактирования<input id="url" readonly></label><button id="copy">Копировать ссылку</button><button id="enter" hidden>Открыть общую партию</button></div>
 <p class="infoNote">Сделать резервную копию можно через «Данные» → «Сохранить JSON». Личное сохранение и ссылка на команду остаются в этом браузере. На общих устройствах используй приватное окно.</p>
@@ -28,7 +28,7 @@
 <script src="./config.js"></script>
 <script>
 
-const get=id=>document.getElementById(id),book=get('book'),statusBtn=get('status'),info=get('info'),project=window.GM_PROJECT,token=location.hash.slice(6),shared=location.hash.startsWith('#crew='),roomPath=location.origin+location.pathname,localKey='captain-v2-offline-archipelago-1715';
+const get=id=>document.getElementById(id),book=get('book'),statusBtn=get('status'),info=get('info'),project=window.GM_PROJECT,token=location.hash.slice(6),shared=location.hash.startsWith('#crew='),roomPath=location.origin+location.pathname+'?fleet=3',localKey='captain-v2-offline-archipelago-1715';
 const bytes=new TextEncoder(),hex=v=>Array.from(new Uint8Array(v),x=>x.toString(16).padStart(2,'0')).join(''),hash=async v=>hex(await crypto.subtle.digest('SHA-256',bytes.encode(v)));
 let desk,keys,rev=0,dirty=false,saving=false,reading=false,clash=false,online=false,offline=false,notice='',timer,link='',sockets=0;
 function tell(s,bad=false){notice=s;statusBtn.textContent=s;statusBtn.classList.toggle('warn',bad)}
@@ -45,7 +45,7 @@ function conflict(){clash=true;status();if(!info.open)panel();get('conflict').hi
 async function send(){if(!dirty||clash||saving||reading||!rev)return;saving=true;dirty=false;const text=desk.read();status();try{const data=await rpc(keys,rev,await seal(text,keys));if(data.conflict){dirty=true;conflict();return}if(!data.version)throw Error('save');rev=data.version;offline=false}
  catch(e){dirty=true;offline=true;if(e.message==='large'){conflict();get('hint').textContent='Превышен размер партии. Скачай копию JSON.'}}
  finally{saving=false;status();if(dirty&&!offline&&!clash)send()}}
-async function pull(){if(clash||reading||saving||!keys||!desk)return;if(dirty)return send();reading=true;try{const data=await rpc(keys,rev);offline=false;if(data.missing){tell('Партия не найдена',true);return}if(!data.version)throw Error('read');if(data.packet){const raw=await unpackRoom(data.packet);if(dirty){conflict();return}if(rev&&desk.busy()){tell('Есть обновление · закрой форму',true);return}desk.apply(raw);if(rev)desk.message('Команда обновила журнал');rev=data.version;book.inert=false;get('waiting').hidden=true;remember(token)}status()}
+async function pull(){if(clash||reading||saving||!keys||!desk)return;if(dirty)return send();reading=true;try{const data=await rpc(keys,rev);offline=false;if(data.missing){get('waitText').textContent='Партия не найдена. Проверь ссылку команды.';tell('Партия не найдена',true);return}if(!data.version)throw Error('read');if(data.packet){const raw=await unpackRoom(data.packet);if(dirty){conflict();return}if(rev&&desk.busy()){tell('Есть обновление · закрой форму',true);return}desk.apply(raw);if(rev)desk.message('Команда обновила журнал');rev=data.version;book.inert=false;get('waiting').hidden=true;remember(token)}status()}
  catch{offline=true;if(!rev){tell('Не удалось подключиться',true);get('waitText').textContent='Не удалось открыть партию. Проверь ссылку и подключение. Повторяем попытку.'}else status()}
  finally{reading=false;if(dirty&&!clash)send()}}
 function listen(){
@@ -60,13 +60,15 @@ get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);get(
 get('enter').onclick=()=>location.assign(link);get('backup').onclick=()=>desk.saveCopy();get('reload').onclick=()=>{dirty=false;clash=false;location.reload()};get('local').href=roomPath;
 window.addEventListener('hashchange',()=>location.reload());window.addEventListener('beforeunload',e=>{if(saving||dirty){e.preventDefault();e.returnValue=''}});
 get('share').onclick=statusBtn.onclick=panel;get('make').hidden=shared;get('local').hidden=!shared;get('copyLabel').textContent=shared?'Ссылка команды':'Играть вместе';
-try{let last=localStorage.getItem('fleet-last');if(!shared&&/^[a-f0-9]{64}$/.test(last)){get('backCrew').href=roomPath+'#crew='+last;get('backCrew').hidden=false}}catch{}
+try{let last=localStorage.getItem('fleet-last');if(!shared&&/^[a-f0-9]{64}$/.test(last)){get('backCrew').href=roomPath+'#crew='+last;get('backCrew').hidden=false;get('forget').hidden=false}}catch{}
+get('forget').onclick=()=>{try{localStorage.removeItem('fleet-last');get('forget').hidden=true;get('backCrew').hidden=true;get('hint').textContent='Ссылка забыта. Сама партия сохранена.'}catch{get('hint').textContent='Браузер заблокировал изменения.'}};
 async function startRoom(){
  if(!shared){const warning=book.contentDocument.getElementById('warning');function watch(){try{if(warning&&!warning.hidden)throw Error();tell(localStorage.getItem(localKey)?'Сохранено в браузере':'Автосохранение в браузере')}catch{tell('Сохранение недоступно',true)}}watch();new MutationObserver(watch).observe(warning,{attributes:true,attributeFilter:['hidden']});window.addEventListener('storage',e=>{if(e.key===localKey)watch()});return}
  if(!desk.shared||!/^[a-f0-9]{64}$/.test(token)){get('waitText').textContent='Ссылка неполная. Попроси у команды новый адрес.';return}
  keys=await credentials(token);desk.onchange=()=>{dirty=true;status();clearTimeout(timer);timer=setTimeout(send,80)};await pull();listen();setInterval(()=>{if(!document.hidden)pull()},4200);window.addEventListener('online',pull);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})
 }
 if(shared){book.inert=true;get('waiting').hidden=false;status()}
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
 book.src='./captain.html?fleet=3'+(shared?'#crew':'');const watchLoad=setInterval(()=>{desk=book.contentWindow.shipDesk;if(!desk)return;clearInterval(watchLoad);startRoom()},150);
 
 </script></body></html>

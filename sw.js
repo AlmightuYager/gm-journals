@@ -1,4 +1,4 @@
-const prefix='gm::'+self.registration.scope+'::',cacheName=prefix+'90802c9fa7aafd'
+const prefix='gm::'+self.registration.scope+'::',cacheName=prefix+'starter-480d8a561f37'
 const urls=['./','index.html','client.js','config.js','dnd.html','pathfinder.html'].map(p=>new URL(p,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(urls.map(url=>new Request(url,{cache:'reload'}))))))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -9,4 +9,3 @@ self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||!urls.includes(e.request.url))return
  e.respondWith(caches.open(cacheName).then(async c=>await c.match(e.request)||fetch(e.request)))
 })
-

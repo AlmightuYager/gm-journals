@@ -17,7 +17,7 @@ label{display:block;font-weight:600;margin:12px 0}input{display:block;width:100%
 #bar{background:#102f39;color:#fff4d9;padding:9px max(2%,12px);display:flex;gap:12px;align-items:center}
 #bar button{background:#21444d;border-color:#47717a;color:white;font-size:.87rem;padding:6px 12px}
 #status{flex:1;font-size:.9rem}#status.warn,#error{color:#ffd799}#error,.issue{color:#922f1a}
-#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
 .ill{height:148px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 140%,#407071,transparent 71%),#102d36;color:#f1ce8b}
 svg{height:100%;width:100%;max-height:148px;display:block}.body{padding:22px}
 article h2{margin-bottom:4px}article .row{border-top:1px solid #e4dcc8;padding-top:16px}article button{font-size:.91rem;flex:auto}
@@ -25,7 +25,7 @@ article h2{margin-bottom:4px}article .row{border-top:1px solid #e4dcc8;padding-t
 body.game{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}iframe{display:block;width:100%;border:0;flex:1;background:#fffdf7}
 @media(max-width:680px){#cards{grid-template-columns:1fr}#bar{gap:7px;flex-wrap:wrap}#status{font-size:.8rem}#bar button{font-size:.78rem;padding:6px}main{padding:20px 0}.box,.body,#auth .body{padding:17px}.ill,svg{height:108px}h2{font-size:1.5rem}}
 .personal{display:flex;align-items:center;gap:10px;font-size:.95rem}.personal input{width:20px;height:20px;flex-shrink:0;accent-color:#126053}#manage h2{margin-top:8px}#manage p{max-width:680px}#temporary{font:1rem monospace}#member{overflow-wrap:anywhere}#newMail{max-width:500px}#cancelPassword{width:100%;margin-top:10px}
-</style></head>
+#passwordBox{background:#fffdf7;color:#152f34;border:1px solid #dcd3bd;border-radius:20px;padding:26px;width:min(92vw,428px)}#passwordBox::backdrop{background:#112e39a8}#pwStatus{color:#a53624}#copies a{color:#105b52;font-weight:600}#copies .row a,#forgot{font-size:.92rem;padding:9px 13px;background:#fffdf8;border:1px solid #b5c7be;border-radius:10px;text-decoration:none}#copies .row a:hover{background:#e5eee7}#copies{margin-top:24px}#auth:not([hidden])~#copies{max-width:440px;margin-inline:auto}#forgot{margin-top:10px;width:100%}#cards article{display:flex;flex-direction:column}#cards article .body{display:flex;flex:1;flex-direction:column}#cards article .row{margin-top:auto}#cards button.primary{flex-basis:100%}#cards article:nth-child(2){order:-1}@media(min-width:681px) and (max-width:880px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
 <body><div hidden id="bar"><button id="back" hidden>‹ Журналы</button><span id="status" role="status">Подготовка…</span><button id="sync">Синхронизировать</button></div>
 <main id="main">
 <section id="auth" class="box" style="padding:0">
@@ -44,7 +44,7 @@ body.game{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow
 <label>Пароль журнала<input id="pass" required type="password" autocomplete="current-password"></label>
 <label class="personal"><input id="personal" type="checkbox"> Это моё личное устройство</label>
 <p class="hint">По умолчанию вход действует до закрытия или обновления вкладки. На личном устройстве можно запомнить вход и хранить копии для игры без интернета.</p>
-<button id="signin" class="primary">Войти</button></form>
+<button id="signin" class="primary">Войти</button><button id="forgot" type="button">Забыли пароль?</button></form>
 <form id="choosePassword" hidden>
 <h2>Придумай свой пароль</h2>
 <p id="who"></p>
@@ -56,7 +56,7 @@ body.game{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow
 </form>
 </div></section>
 <section id="home" hidden>
-<header><div><small>Личная библиотека</small><h1>Журналы мастера</h1></div><div class="row"><span id="account"></span><button id="users" hidden>Пользователи</button><button id="logout">Выйти</button></div></header>
+<header><div><small>Личная библиотека</small><h1>Журналы мастера</h1></div><div class="row"><span id="account"></span><button id="users" hidden>Пользователи</button><button id="changeMyPassword">Сменить пароль</button><button id="logout">Выйти</button></div></header>
 <section id="manage" class="box" hidden>
 <small>Администратор</small><h2>Регистрация пользователя</h2>
 <p>Создай отдельную учётную запись для мастера. Его приключения, заметки и история будут доступны только в его профиле.</p>
@@ -80,11 +80,12 @@ body.game{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow
 <g opacity=".43"><circle cx="210" cy="85" r="68"/><circle cx="210" cy="85" r="74" stroke-dasharray="1 6"/><path d="M25 85H120 M300 85H395"/></g>
 <path d="M156 104l110-6-21 22h-71zM207 101V25l27 7-27 4M201 40l-42 52 42-6q-8-22 0-46zm13 3q25 12 37 45l-37-4q14-21 0-41zM164 109l94-4M176 130q9 5 18 0t18 0 18 0 18 0" stroke-width="2.4"/>
 <path d="M253 46q7 0 10 5 3-7 11-7M270 65q5 0 8 4 2-5 8-5M148 56q5-1 8 3 2-5 8-5" stroke-width="2"/>
-<path fill="currentColor" d="m85 85 6-5 6 5-6 5zm238 0 6-5 6 5-6 5z"/></svg></div><div class="body"><small>Судовой журнал</small><h2>Pathfinder 2e</h2><p id="pfInfo"></p><div class="row"><button id="pf" class="primary">Открыть →</button><button id="pfSave">Копия JSON</button><button id="pfHistory">История</button></div></div></article>
+<path fill="currentColor" d="m85 85 6-5 6 5-6 5zm238 0 6-5 6 5-6 5z"/></svg></div><div class="body"><small>Судовой журнал</small><h2>Архипелаг смерти</h2><p id="pfInfo"></p><div class="row"><button id="pf" class="primary">Открыть →</button><button id="pfSave">Копия JSON</button><button id="pfHistory">История</button></div></div></article>
+<article><div class="ill" style="background:radial-gradient(ellipse at 50% 140%,#805375,#27263f)"><svg viewBox="0 0 420 170" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><circle cx="210" cy="85" r="70" opacity=".55"/><circle cx="210" cy="85" r="63" stroke-dasharray="2 5"/><path d="M50 85h90m140 0h90M94 81l5 4-5 4-5-4zM326 81l5 4-5 4-5-4zM158 118l31-64 12 22 17-44 47 86-44-13-20 13zM189 54l-3 40 15-18 17-44 6 50 14-9M158 118l28-24 15 24 23-36-3 23 44 13M209 16v12m-6-6h12" stroke-width="1.7"/></svg></div><div class="body"><small>Книга приключений</small><h2>Pathfinder 2e</h2><p id="pf2Info"></p><div class="row"><button id="pf2" disabled class="primary">Открыть →</button><button id="pf2Save" disabled>Копия JSON</button><button id="pf2History" disabled>История</button></div></div></article>
 </div>
 <section id="history" class="box" hidden></section>
 <div class="box"><h3 id="kitTitle">Подготовка библиотеки</h3><p id="explain"></p>
 <div class="row"><button id="install" hidden disabled>Обновить приложения</button><input id="package" type="file" accept=".gm" hidden><button id="kitHistory" hidden>Версии приложений</button></div>
 <p class="hint" id="offline"></p><p id="info" role="alert" class="issue"></p></div>
 </section>
-</main><script src="./config.js" defer></script><script src="./client.js" defer></script></body></html>
+<section id="copies" class="box"><small>Автономные версии</small><h2>Скачать журналы</h2><p class="hint">Чистые HTML-файлы работают без интернета и хранят изменения на устройстве. Для переноса партии используй «Данные» внутри журнала.</p><div class="row"><a download="archipelago.html" href="./archipelago.html">Архипелаг смерти</a><a download="dm24.html" href="./dm24.html">D&amp;D 2024</a><a download="pf2.html" href="./pf2.html">Pathfinder 2e</a><a download="captain.html" href="./captain.html">Корабль игроков</a></div><p><a href="./captain.html" target="_blank" rel="noopener">Открыть корабль для игроков ↗</a></p></section></main><dialog id="passwordBox"><form id="passwdForm"><small>Личный кабинет</small><h2 id="pwTitle">Пароль</h2><p id="pwIdentity"></p><label id="currentRow">Текущий пароль<input id="pwCurrent" type="password" required autocomplete="current-password"></label><label>Новый пароль<input id="pwOne" type="password" required minlength="12" autocomplete="new-password"></label><label>Повтори пароль<input id="pwTwo" type="password" required minlength="12" autocomplete="new-password"></label><p class="hint">От 12 символов, с заглавными и строчными буквами, цифрой и специальным символом.</p><p id="pwStatus" role="alert"></p><div class="row"><button id="pwSubmit" class="primary">Сохранить</button><button type="button" id="pwCancel">Отмена</button></div></form></dialog><script src="./config.js" defer></script><script src="./client.js" defer></script></body></html>

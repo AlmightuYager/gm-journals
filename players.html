@@ -5,55 +5,68 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102e35">
 <title>Судовой журнал игроков · Архипелаг смерти</title>
-<meta name="description" content="Корабль, команда, календарь и бизнес. Играй без регистрации. Журнал сохраняется в этом браузере.">
+<meta name="description" content="Корабль, команда, календарь и бизнес. Играй без регистрации. Собери команду по ссылке или играй на этом устройстве.">
 <style>
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#f6f2e8;color:#18353a;font:15px/1.5 system-ui,sans-serif}iframe{display:block;width:100%;flex:1;min-height:0;border:0}footer{background:#fffcf5;border-top:1px solid #d6cebb;padding:3px 4vw calc(3px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}button,a{color:#116055;font:inherit;font-weight:600;cursor:pointer}button{background:none;border:0;padding:7px 5px;border-radius:7px;font-size:13px;display:inline-flex;align-items:center;gap:7px}button:hover{background:#e4efe8}button:focus-visible{outline:2px solid #937037}svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}#status::before{content:'';width:8px;height:8px;background:#1a8370;border-radius:50%}#status.warn{color:#923d24}#status.warn::before{background:currentColor}dialog{border:none;border-radius:17px;background:#fffdf6;width:min(92vw,455px);padding:24px;color:inherit}dialog::backdrop{background:#102e35aa}h2{font:700 26px Georgia,serif;margin:0 0 12px}dialog button{background:#116055;color:white;padding:10px 24px}dialog button:hover{background:#124a44}input{width:100%;padding:9px;font:inherit}p{margin:0 0 16px}@media(max-width:550px){footer{padding-inline:8px}button{font-size:12px}}
-</style>
+[hidden]{display:none!important}#waiting{position:fixed;inset:0 0 42px;background:#fff9ed;display:grid;align-content:center;justify-items:center;gap:15px;text-align:center;padding:24px}#conflict{background:#ffefd6;color:#783c1f;padding:12px}#info button{margin:8px 6px 6px 0;padding:10px 14px}#info input{border:1px solid #85a39b;border-radius:8px;color:#175751;margin-top:5px}#info form{text-align:right}#info form button{background:transparent;color:#145850;border:1px solid #85a39b}.infoNote{font-size:.87rem;color:#596764;margin:14px 0}#backCrew{margin-bottom:10px;display:block}#hint{color:#8f4b24;margin:6px 0}#share{color:#fff;background:#115f54;padding:6px 13px}#share:hover{background:#154f47}footer{min-height:44px}@media(max-width:440px){footer{flex-wrap:nowrap}#share{flex:none;padding:6px}#status{text-align:left}} </style>
 </head>
 <body>
-<iframe id="book" title="Судовой журнал игроков" src="./captain.html"></iframe>
+<iframe id="book" title="Судовой журнал игроков"></iframe>
 <footer>
 <button id="status" aria-live="polite" aria-haspopup="dialog">Автосохранение</button>
-<button id="share" title="Скопировать ссылку без данных игры"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l4-4a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-4 4a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite" id="copyLabel">Ссылка для игроков</span></button>
+<button id="share" title="Совместная игра и ссылка команды"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l4-4a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-4 4a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite" id="copyLabel">Ссылка для игроков</span></button>
 </footer>
+<div id="waiting" hidden><b id="waitText">Открываем журнал команды…</b><a href="./players.html">К личному журналу</a></div>
 <dialog id="info" aria-labelledby="heading">
-<h2 id="heading">Сохранение игры</h2>
-<p>Если браузер блокирует сохранение, скачай JSON до закрытия страницы.</p>
-<p>Корабль, команда, календарь, записи и бизнес сохраняются после каждого изменения в этом браузере. Открой эту страницу снова на том же устройстве, чтобы продолжить.</p>
-<p>Ссылка открывает журнал без регистрации. У каждого игрока в своём браузере отдельная партия. Для одного корабля используй одну вкладку.</p>
-<p>Перед очисткой данных сайта или сменой устройства выбери <b>Данные → Сохранить JSON</b>. На новом устройстве выбери <b>Данные → Открыть JSON</b>. В приватном окне данные могут исчезнуть после закрытия.</p>
-<p><a href="./captain.html" target="_blank" rel="noopener">Открыть журнал напрямую ↗</a></p>
-<p id="manual" hidden><label>Скопируй ссылку для игроков<input id="url" readonly></label></p>
-<form method="dialog"><button>Закрыть</button></form></dialog>
+<h2 id="heading">Игра с командой</h2><p id="help"></p>
+<div id="conflict" hidden><b>В журнале есть более новая версия</b><p>Чтобы не затереть изменения другого игрока, загрузка твоих правок остановлена. Сохрани свою копию перед обновлением и при необходимости повтори правку.</p><button id="backup">Скачать свою копию JSON</button><button id="reload">Загрузить версию команды</button></div>
+<a id="backCrew" hidden>Вернуться к последней партии команды</a>
+<button id="make">Создать общую партию</button><p id="hint" role="status"></p>
+<div id="invite" hidden><label>Ссылка с правом редактирования<input id="url" readonly></label><button id="copy">Копировать ссылку</button><button id="enter" hidden>Открыть общую партию</button></div>
+<p class="infoNote">Сделать резервную копию можно через «Данные» → «Сохранить JSON». Личное сохранение и ссылка на команду остаются в этом браузере. На общих устройствах используй приватное окно.</p>
+<a id="local" hidden>К личному журналу</a><form method="dialog"><button>Закрыть</button></form></dialog>
+<script src="./config.js"></script>
 <script>
-const get=id=>document.getElementById(id),book=get('book'),statusBtn=get('status'),info=get('info');
-const key='captain-v2-offline-archipelago-1715';
-function statusText(message,warn=false){statusBtn.textContent=message;statusBtn.classList.toggle('warn',warn)}
-function blocked(){statusText('Сохранение недоступно',true)}
-let observed,loaded=false;
-function inspect(){
- try{
-  const warning=book.contentDocument.getElementById('warning');
-  if(!warning)return false;
-  loaded=true;
-  if(observed!==warning){observed=warning;new MutationObserver(inspect).observe(warning,{attributes:true,attributeFilter:['hidden']})}
-  if(!warning.hidden){blocked();return true}
-  statusText(localStorage.getItem(key)?'Сохранено в браузере':'Автосохранение в браузере');return true
- }catch{blocked();return true}
+
+const get=id=>document.getElementById(id),book=get('book'),statusBtn=get('status'),info=get('info'),project=window.GM_PROJECT,token=location.hash.slice(6),shared=location.hash.startsWith('#crew='),roomPath=location.origin+location.pathname,localKey='captain-v2-offline-archipelago-1715';
+const bytes=new TextEncoder(),hex=v=>Array.from(new Uint8Array(v),x=>x.toString(16).padStart(2,'0')).join(''),hash=async v=>hex(await crypto.subtle.digest('SHA-256',bytes.encode(v)));
+let desk,keys,rev=0,dirty=false,saving=false,reading=false,clash=false,online=false,offline=false,notice='',timer,link='',sockets=0;
+function tell(s,bad=false){notice=s;statusBtn.textContent=s;statusBtn.classList.toggle('warn',bad)}
+function remember(v){try{localStorage.setItem('fleet-last',v)}catch{}}
+function status(){if(clash)return tell('Разобрать изменения',true);if(saving||dirty)return tell(offline?'Нет связи · правки не отправлены':'Отправка изменений…',offline);if(!rev)return tell('Подключение к команде…');tell(offline?'Нет связи · повторяем':(online?'В сети':'Сверка с сервером')+' · версия '+rev,offline)}
+async function credentials(id){if(!/^[a-f0-9]{64}$/.test(id))throw Error('link');const proof=await hash('access:'+id);return {proof,topic:'realtime:voyage-'+await hash(proof),aes:await crypto.subtle.importKey('raw',new Uint8Array(id.match(/../g).map(x=>parseInt(x,16))),'AES-GCM',false,['encrypt','decrypt'])}}
+async function transform(data,mode){const stream=new Blob([data]).stream().pipeThrough(mode?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(stream).arrayBuffer())}
+async function seal(text,k){const iv=crypto.getRandomValues(new Uint8Array(12)),body=await crypto.subtle.encrypt({name:'AES-GCM',iv},k.aes,await transform(bytes.encode(text),true)),arr=new Uint8Array(12+body.byteLength);arr.set(iv);arr.set(new Uint8Array(body),12);let b='';for(let i=0;i<arr.length;i+=16000)b+=String.fromCharCode(...arr.subarray(i,i+16000));let data=btoa(b);if(data.length>786432)throw Error('large');return data}
+async function unpackRoom(text){const arr=Uint8Array.from(atob(text),x=>x.charCodeAt(0)),body=await crypto.subtle.decrypt({name:'AES-GCM',iv:arr.slice(0,12)},keys.aes,arr.slice(12));return new TextDecoder().decode(await transform(body,false))}
+async function rpc(k,expected,packet=null){const res=await fetch(project.url+'/rest/v1/rpc/ship_room_v1',{method:'POST',headers:{apikey:project.key,'Content-Type':'application/json'},cache:'no-store',signal:AbortSignal.timeout(14000),body:JSON.stringify({room_key:k.proof,expected,packet})});if(!res.ok)throw Error('server');return await res.json()}
+function showLink(href){link=href;get('url').value=href;get('invite').hidden=false;get('make').hidden=true;get('copy').textContent='Копировать ссылку';get('url').select()}
+function panel(){get('conflict').hidden=!clash;get('help').textContent=shared?'Все участники по этой ссылке могут править общую партию. Передавай её только своей команде. Данные хранятся на сервере в зашифрованном виде. Сохрани ссылку для следующего входа.':'Этот журнал сохраняется в браузере. Создай общую партию из текущего состояния корабля и отправь команде одну ссылку. Личная копия останется отдельно.';get('heading').textContent=shared?'Командная игра':'Игра с командой';get('hint').textContent='';info.showModal();if(shared&&rev)showLink(location.href)}
+function conflict(){clash=true;status();if(!info.open)panel();get('conflict').hidden=false}
+async function send(){if(!dirty||clash||saving||reading||!rev)return;saving=true;dirty=false;const text=desk.read();status();try{const data=await rpc(keys,rev,await seal(text,keys));if(data.conflict){dirty=true;conflict();return}if(!data.version)throw Error('save');rev=data.version;offline=false}
+ catch(e){dirty=true;offline=true;if(e.message==='large'){conflict();get('hint').textContent='Превышен размер партии. Скачай копию JSON.'}}
+ finally{saving=false;status();if(dirty&&!offline&&!clash)send()}}
+async function pull(){if(clash||reading||saving||!keys||!desk)return;if(dirty)return send();reading=true;try{const data=await rpc(keys,rev);offline=false;if(data.missing){tell('Партия не найдена',true);return}if(!data.version)throw Error('read');if(data.packet){const raw=await unpackRoom(data.packet);if(dirty){conflict();return}if(rev&&desk.busy()){tell('Есть обновление · закрой форму',true);return}desk.apply(raw);if(rev)desk.message('Команда обновила журнал');rev=data.version;book.inert=false;get('waiting').hidden=true;remember(token)}status()}
+ catch{offline=true;if(!rev){tell('Не удалось подключиться',true);get('waitText').textContent='Не удалось открыть партию. Проверь ссылку и подключение. Повторяем попытку.'}else status()}
+ finally{reading=false;if(dirty&&!clash)send()}}
+function listen(){
+ const ws=new WebSocket(project.url.replace('https:','wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(project.key)+'&vsn=1.0.0');let ref=0,ping,timeout,last=Date.now();
+ const push=(topic,event,payload)=>ws.send(JSON.stringify({topic,event,payload,ref:String(++ref),join_ref:'1'}));
+ ws.onopen=()=>{push(keys.topic,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{enabled:false},postgres_changes:[],private:false}});ping=setInterval(()=>{if(Date.now()-last>56000)ws.close();else if(ws.readyState===1)push('phoenix','heartbeat',{})},22000)};
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}last=Date.now();if(m.event==='phx_reply'&&m.ref==='1'){online=m.payload.status==='ok';if(!online){ws.close();return}sockets=0;status();pull()}if(m.event==='broadcast'&&m.payload?.event==='changed')pull();if(m.event==='phx_error'||m.event==='phx_close')ws.close()};
+ ws.onclose=()=>{clearInterval(ping);online=false;status();setTimeout(listen,Math.min(30000,2000*2**Math.min(4,sockets++)))};ws.onerror=()=>ws.close()
 }
-const watch=setInterval(()=>{if(inspect())clearInterval(watch)},250);
-setTimeout(()=>{clearInterval(watch);if(!loaded&&!inspect())statusText('Как открыть журнал?',true)},12000);
-window.addEventListener('storage',e=>{
- if(e.key!==key&&e.key!==null)return;
- if(!e.newValue)return statusText('Хранилище очищено',true);
- if(e.url!==book.src)return statusText('Изменено в другой вкладке',true);
- statusText('Сохранено в '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}))
-});
-statusBtn.onclick=()=>{get('manual').hidden=true;info.showModal()};
-let timer;
-get('share').onclick=async()=>{
- const url=new URL(location.pathname,location.origin).href;
- try{await navigator.clipboard.writeText(url);get('copyLabel').textContent='Ссылка скопирована';clearTimeout(timer);timer=setTimeout(()=>get('copyLabel').textContent='Ссылка для игроков',2200)}
- catch{get('manual').hidden=false;get('url').value=url;info.showModal();get('url').select()}
-};
+get('make').onclick=async()=>{if(!desk||shared)return;const make=get('make');make.disabled=true;get('hint').textContent='Создаём общую копию…';try{const id=hex(crypto.getRandomValues(new Uint8Array(32))),k=await credentials(id),data=await rpc(k,0,await seal(desk.read(),k));if(data.version!==1)throw Error('create');remember(id);get('hint').textContent='Общая партия создана. Открой её и передай эту же ссылку игрокам.';showLink(roomPath+'#crew='+id);get('enter').hidden=false}catch(e){get('hint').textContent=e.message==='large'?'Партия слишком велика для сервера.':'Создать партию не удалось. Проверь подключение и повтори попытку.'}finally{make.disabled=false}};
+get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);get('copy').textContent='Скопировано'}catch{get('url').select();get('hint').textContent='Скопируй выделенный адрес.'}};
+get('enter').onclick=()=>location.assign(link);get('backup').onclick=()=>desk.saveCopy();get('reload').onclick=()=>{dirty=false;clash=false;location.reload()};get('local').href=roomPath;
+window.addEventListener('hashchange',()=>location.reload());window.addEventListener('beforeunload',e=>{if(saving||dirty){e.preventDefault();e.returnValue=''}});
+get('share').onclick=statusBtn.onclick=panel;get('make').hidden=shared;get('local').hidden=!shared;get('copyLabel').textContent=shared?'Ссылка команды':'Играть вместе';
+try{let last=localStorage.getItem('fleet-last');if(!shared&&/^[a-f0-9]{64}$/.test(last)){get('backCrew').href=roomPath+'#crew='+last;get('backCrew').hidden=false}}catch{}
+async function startRoom(){
+ if(!shared){const warning=book.contentDocument.getElementById('warning');function watch(){try{if(warning&&!warning.hidden)throw Error();tell(localStorage.getItem(localKey)?'Сохранено в браузере':'Автосохранение в браузере')}catch{tell('Сохранение недоступно',true)}}watch();new MutationObserver(watch).observe(warning,{attributes:true,attributeFilter:['hidden']});window.addEventListener('storage',e=>{if(e.key===localKey)watch()});return}
+ if(!desk.shared||!/^[a-f0-9]{64}$/.test(token)){get('waitText').textContent='Ссылка неполная. Попроси у команды новый адрес.';return}
+ keys=await credentials(token);desk.onchange=()=>{dirty=true;status();clearTimeout(timer);timer=setTimeout(send,80)};await pull();listen();setInterval(()=>{if(!document.hidden)pull()},4200);window.addEventListener('online',pull);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})
+}
+if(shared){book.inert=true;get('waiting').hidden=false;status()}
+book.src='./captain.html?fleet=3'+(shared?'#crew':'');const watchLoad=setInterval(()=>{desk=book.contentWindow.shipDesk;if(!desk)return;clearInterval(watchLoad);startRoom()},150);
+
 </script></body></html>

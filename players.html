@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102e35">
+<title>Судовой журнал игроков · Архипелаг смерти</title>
+<meta name="description" content="Корабль, команда, календарь и бизнес. Играй без регистрации. Журнал сохраняется в этом браузере.">
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#f6f2e8;color:#18353a;font:15px/1.5 system-ui,sans-serif}iframe{display:block;width:100%;flex:1;min-height:0;border:0}footer{background:#fffcf5;border-top:1px solid #d6cebb;padding:3px 4vw calc(3px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}button,a{color:#116055;font:inherit;font-weight:600;cursor:pointer}button{background:none;border:0;padding:7px 5px;border-radius:7px;font-size:13px;display:inline-flex;align-items:center;gap:7px}button:hover{background:#e4efe8}button:focus-visible{outline:2px solid #937037}svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}#status::before{content:'';width:8px;height:8px;background:#1a8370;border-radius:50%}#status.warn{color:#923d24}#status.warn::before{background:currentColor}dialog{border:none;border-radius:17px;background:#fffdf6;width:min(92vw,455px);padding:24px;color:inherit}dialog::backdrop{background:#102e35aa}h2{font:700 26px Georgia,serif;margin:0 0 12px}dialog button{background:#116055;color:white;padding:10px 24px}dialog button:hover{background:#124a44}input{width:100%;padding:9px;font:inherit}p{margin:0 0 16px}@media(max-width:550px){footer{padding-inline:8px}button{font-size:12px}}
+</style>
+</head>
+<body>
+<iframe id="book" title="Судовой журнал игроков" src="./captain.html"></iframe>
+<footer>
+<button id="status" aria-live="polite" aria-haspopup="dialog">Автосохранение</button>
+<button id="share" title="Скопировать ссылку без данных игры"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l4-4a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-4 4a5 5 0 0 0 7 7L12 19"/></svg><span aria-live="polite" id="copyLabel">Ссылка для игроков</span></button>
+</footer>
+<dialog id="info" aria-labelledby="heading">
+<h2 id="heading">Сохранение игры</h2>
+<p>Если браузер блокирует сохранение, скачай JSON до закрытия страницы.</p>
+<p>Корабль, команда, календарь, записи и бизнес сохраняются после каждого изменения в этом браузере. Открой эту страницу снова на том же устройстве, чтобы продолжить.</p>
+<p>Ссылка открывает журнал без регистрации. У каждого игрока в своём браузере отдельная партия. Для одного корабля используй одну вкладку.</p>
+<p>Перед очисткой данных сайта или сменой устройства выбери <b>Данные → Сохранить JSON</b>. На новом устройстве выбери <b>Данные → Открыть JSON</b>. В приватном окне данные могут исчезнуть после закрытия.</p>
+<p><a href="./captain.html" target="_blank" rel="noopener">Открыть журнал напрямую ↗</a></p>
+<p id="manual" hidden><label>Скопируй ссылку для игроков<input id="url" readonly></label></p>
+<form method="dialog"><button>Закрыть</button></form></dialog>
+<script>
+const get=id=>document.getElementById(id),book=get('book'),statusBtn=get('status'),info=get('info');
+const key='captain-v2-offline-archipelago-1715';
+function statusText(message,warn=false){statusBtn.textContent=message;statusBtn.classList.toggle('warn',warn)}
+function blocked(){statusText('Сохранение недоступно',true)}
+let observed,loaded=false;
+function inspect(){
+ try{
+  const warning=book.contentDocument.getElementById('warning');
+  if(!warning)return false;
+  loaded=true;
+  if(observed!==warning){observed=warning;new MutationObserver(inspect).observe(warning,{attributes:true,attributeFilter:['hidden']})}
+  if(!warning.hidden){blocked();return true}
+  statusText(localStorage.getItem(key)?'Сохранено в браузере':'Автосохранение в браузере');return true
+ }catch{blocked();return true}
+}
+const watch=setInterval(()=>{if(inspect())clearInterval(watch)},250);
+setTimeout(()=>{clearInterval(watch);if(!loaded&&!inspect())statusText('Как открыть журнал?',true)},12000);
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ if(!e.newValue)return statusText('Хранилище очищено',true);
+ if(e.url!==book.src)return statusText('Изменено в другой вкладке',true);
+ statusText('Сохранено в '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}))
+});
+statusBtn.onclick=()=>{get('manual').hidden=true;info.showModal()};
+let timer;
+get('share').onclick=async()=>{
+ const url=new URL(location.pathname,location.origin).href;
+ try{await navigator.clipboard.writeText(url);get('copyLabel').textContent='Ссылка скопирована';clearTimeout(timer);timer=setTimeout(()=>get('copyLabel').textContent='Ссылка для игроков',2200)}
+ catch{get('manual').hidden=false;get('url').value=url;info.showModal();get('url').select()}
+};
+</script></body></html>

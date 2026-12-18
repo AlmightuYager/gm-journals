@@ -67,7 +67,7 @@ body.game{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow
 <div id="created" hidden>
 <h3>Пользователь создан</h3><div id="member"></div>
 <label>Начальный пароль<input readonly id="temporary" autocomplete="off" type="text"></label>
-<p>Отправь пароль лично и отдельно от ссылки. При первом входе мастер выберет собственный пароль. Затем ему понадобится чистый пакет <b>starter.gm</b>.</p>
+<p>Отправь пароль лично и отдельно от ссылки. При первом входе мастер выберет собственный пароль. После этого журналы установятся автоматически.</p>
 <div class="row"><button id="copyPass" class="primary">Скопировать пароль</button><button id="done">Скрыть и завершить</button></div></div>
 </section>
 <div id="conflicts"></div>
@@ -84,7 +84,7 @@ body.game{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow
 </div>
 <section id="history" class="box" hidden></section>
 <div class="box"><h3 id="kitTitle">Подготовка библиотеки</h3><p id="explain"></p>
-<div class="row"><button id="install" disabled>Установить журналы</button><input id="package" type="file" accept=".gm" hidden><button id="kitHistory" hidden>Версии приложений</button></div>
+<div class="row"><button id="install" hidden disabled>Обновить приложения</button><input id="package" type="file" accept=".gm" hidden><button id="kitHistory" hidden>Версии приложений</button></div>
 <p class="hint" id="offline"></p><p id="info" role="alert" class="issue"></p></div>
 </section>
 </main><script src="./config.js" defer></script><script src="./client.js" defer></script></body></html>

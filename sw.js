@@ -1,4 +1,4 @@
-const prefix='gm::'+self.registration.scope+'::',cacheName=prefix+'journals-2-12'
+const prefix='gm::'+self.registration.scope+'::',cacheName=prefix+'journals-2-13-business'
 const urls=['./','index.html','client.js','config.js','dnd.html','pathfinder.html','archipelago.html','pf2.html','dm24.html','captain.html'].map(p=>new URL(p,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(urls.map(url=>new Request(url,{cache:'reload'}))))))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

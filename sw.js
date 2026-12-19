@@ -1,4 +1,4 @@
-const prefix='gm::'+self.registration.scope+'::',cacheName=prefix+'journals-3-17-npc552'
+const prefix='gm::'+self.registration.scope+'::',cacheName=prefix+'journals-3-18-catalogue'
 const urls=['./','index.html','client.js','config.js','dnd.html','pathfinder.html','archipelago.html','pf2.html','dm24.html','captain.html','players.html','players.html?fleet=3','captain.html?fleet=3'].map(p=>new URL(p,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)

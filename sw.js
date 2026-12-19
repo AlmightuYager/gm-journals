@@ -1,4 +1,4 @@
-const prefix='gm::'+self.registration.scope+'::',cacheName=prefix+'journals-3-16-crew'
+const prefix='gm::'+self.registration.scope+'::',cacheName=prefix+'journals-3-17-npc552'
 const urls=['./','index.html','client.js','config.js','dnd.html','pathfinder.html','archipelago.html','pf2.html','dm24.html','captain.html','players.html','players.html?fleet=3','captain.html?fleet=3'].map(p=>new URL(p,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
@@ -15,7 +15,7 @@ self.addEventListener('fetch',e=>{
   const cache=await caches.open(cacheName)
   const old=await cache.match(e.request)
   if(!old)return fetch(e.request)
-  if(!/\/(players|archipelago|captain)\.html$/.test(new URL(e.request.url).pathname))return old
+  if(!/\/(players|archipelago|captain|pf2)\.html$/.test(new URL(e.request.url).pathname))return old
   try{
    const fresh=await fetch(e.request,{cache:'no-cache',signal:AbortSignal.timeout(9000)})
    if(!fresh.ok||fresh.redirected)return old
